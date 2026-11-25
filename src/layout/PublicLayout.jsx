@@ -1,12 +1,17 @@
 import React from 'react'
 import { Outlet } from 'react-router'
+import ThemeSwap from '../components/ThemeSwap'
+import Navbar from '../components/navbar'
+import Footer from '../components/footer'
 
-const PublicLayout = () => {
+function PublicLayout() {
   return (
-    <div>
-      <h1>HEADER</h1>
-      <Outlet/>
-      <footer>FOOTER</footer>
+    <div className='min-h-screen flex flex-col'>  
+      <Navbar/>
+      <main className='flex-1'>
+        <Outlet/>
+      </main>
+      <Footer/>
     </div>
   )
 }

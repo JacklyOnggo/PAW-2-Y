@@ -1,9 +1,14 @@
 import React from 'react'
+import { NavLink } from 'react-router'
 
 const about = () => {
   return (
     <div>
-      About
+        <h1>HOME PAGE</h1>
+
+        <NavLink to="/" className="btn btn-primary">
+          GO TO HOME PAGE
+        </NavLink>
     </div>
   )
 }
