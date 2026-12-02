@@ -1,8 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import registerSchema from "./schemas/register-schema";
+import { useState } from "react";
+import { promise } from "zod";
 
 const Register = () => {
+  const [isSubmit, setIsSubmit] = useState(false)
   const {
     register,
     handleSubmit,
@@ -11,7 +14,15 @@ const Register = () => {
     resolver: zodResolver(registerSchema),
   });
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
+    setIsSubmit(true)
+
+    
+
+    await new promise(resolve => setTimeout(resolve, 5000))
+
+    setIsSubmit(false)
+
     console.log(data);
   };
 
@@ -25,7 +36,7 @@ const Register = () => {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {/* Full Name */}
             <div>
-              <label className="floating-label">
+              <label className="floating-label flex flex-col">
                 <span>Full Name</span>
                 <input
                   type="text"
@@ -33,6 +44,7 @@ const Register = () => {
                   className="input input-md"
                   {...register("name")}
                 />
+            
               </label>
               {errors.name && (
                 <p className="text-error text-sm mt-1">{errors.name.message}</p>
@@ -41,7 +53,7 @@ const Register = () => {
 
             {/* Email */}
             <div>
-              <label className="floating-label">
+              <label className="floating-label flex flex-col">
                 <span>Email</span>
                 <input
                   type="email"
@@ -49,6 +61,7 @@ const Register = () => {
                   className="input input-md"
                   {...register("email")}
                 />
+                
               </label>
               {errors.email && (
                 <p className="text-error text-sm mt-1">{errors.email.message}</p>
@@ -57,7 +70,7 @@ const Register = () => {
 
             {/* Password */}
             <div>
-              <label className="floating-label">
+              <label className="floating-label flex flex-col">
                 <span>Password</span>
                 <input
                   type="password"
@@ -73,8 +86,17 @@ const Register = () => {
               )}
             </div>
 
-            <button type="submit" className="btn btn-primary w-full">
-              Daftar
+            <button 
+            type="submit" 
+            className="btn btn-primary w-full"
+            disabled={isSubmit}
+            >
+              { 
+                isSubmit ? <span className="loading loading-spinner loading-xs"></span> : "Buat Akun"
+              }
+            </button>
+            <button type="submit" className="btn btn-outline">
+              reset
             </button>
           </form>
         </div>

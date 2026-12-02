@@ -40,6 +40,16 @@ const router = createBrowserRouter([
                     }
                 }
             },
+            {
+                path: '/login',
+                index: true,
+                lazy: async () => {
+                    const module = await import("../pages/login/login")                    
+                    return{
+                        Component: module.default
+                    }
+                }
+            },
         ]
     }
 
