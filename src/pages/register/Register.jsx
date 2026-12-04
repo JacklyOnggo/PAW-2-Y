@@ -3,27 +3,46 @@ import { useForm } from "react-hook-form";
 import registerSchema from "./schemas/register-schema";
 import { useState } from "react";
 import { promise } from "zod";
+import http from "../../utils/http";
 
 const Register = () => {
-  const [isSubmit, setIsSubmit] = useState(false)
+  const [isSubmit, setIsSubmit] = useState(false);
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(registerSchema),
   });
 
   const onSubmit = async (data) => {
-    setIsSubmit(true)
+    setIsSubmit(true);
 
-    
-
-    await new promise(resolve => setTimeout(resolve, 5000))
-
-    setIsSubmit(false)
+    setIsSubmit(false);
 
     console.log(data);
+
+    try {
+      const response = await http.post("/register", data);
+      console.log(response.data);
+    } catch (error) {
+      console.error(error);
+
+      const apiErrors = error.response?.data?.errors
+
+      if (apiErrors) {
+        for (const field in apiErrors) {
+          setError(field, {
+            message: apiErrors[field] 
+          });
+        }
+
+        return;
+      }
+    } finally {
+      setIsSubmit(false);
+    }
   };
 
   return (
@@ -44,7 +63,6 @@ const Register = () => {
                   className="input input-md"
                   {...register("name")}
                 />
-            
               </label>
               {errors.name && (
                 <p className="text-error text-sm mt-1">{errors.name.message}</p>
@@ -61,10 +79,11 @@ const Register = () => {
                   className="input input-md"
                   {...register("email")}
                 />
-                
               </label>
               {errors.email && (
-                <p className="text-error text-sm mt-1">{errors.email.message}</p>
+                <p className="text-error text-sm mt-1">
+                  {errors.email.message}
+                </p>
               )}
             </div>
 
@@ -86,14 +105,16 @@ const Register = () => {
               )}
             </div>
 
-            <button 
-            type="submit" 
-            className="btn btn-primary w-full"
-            disabled={isSubmit}
+            <button
+              type="submit"
+              className="btn btn-primary w-full"
+              disabled={isSubmit}
             >
-              { 
-                isSubmit ? <span className="loading loading-spinner loading-xs"></span> : "Buat Akun"
-              }
+              {isSubmit ? (
+                <span className="loading loading-spinner loading-xs"></span>
+              ) : (
+                "Buat Akun"
+              )}
             </button>
             <button type="submit" className="btn btn-outline">
               reset
